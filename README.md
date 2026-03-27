@@ -1,40 +1,39 @@
-# 🚀 Auto Catalog Generator (自动化 B2B 产品画册生成系统)
+# 🚀 Auto Catalog Generator (Automated B2B Product Catalog Generator)
 
-一款基于 Python 开发的自动化工具。旨在解决传统外贸/B2B 企业产品画册（Catalog）人工排版耗时长、更新迭代慢的业务痛点。
-通过该系统，运营人员只需维护一份常规的 Excel 表格，即可在几秒内一键生成带有精美排版、自动分类的专业级 PDF 宣传册。
+A Python-based automation tool designed to address the pain points of traditional foreign trade/B2B enterprises: time-consuming manual catalog layout and slow iteration. With this system, operators only need to maintain a regular Excel sheet, and within seconds, they can generate a professional-grade PDF brochure featuring sophisticated layouts and automatic categorization.
 
-## ✨ 核心功能与亮点
+## ✨ Core Features & Highlights
 
-- 📊 **Excel 驱动渲染**: 使用 `Pandas` 自动解析 `.xlsx` 格式的商品数据，支持按产品大类（Category）自动聚类分组。
-- 🎨 **杂志级版式排版**: 基于 `Jinja2` 与原生 HTML/CSS 设计了流式多页布局（Float-Grid）。包含封面几何切角设计、双图文公司简介、以及严谨的防止产品卡片断裂（`page-break-inside: avoid`）打印规则。
-- 🛡️ **Base64 图片内嵌防丢**: 深度解决了底层渲染引擎跨平台解析本地图片路径报错的技术难点，通过 Python 脚本将图片动态转码为 `Base64` 数据流硬编码注入 HTML，确保 PDF 100% 完美渲染。
-- ⚙️ **灵活的扩展页**: 模板集成了封面、公司简介、产品矩阵、资质证书（Certificate）与展会风采（Exhibition）等标准外贸 B2B 宣传册要素。
+- 📊 **Excel-Driven Rendering**: Uses `Pandas` to automatically parse `.xlsx` product data, supporting automatic grouping by product category.
+- 🎨 **Magazine-Style Layout**: Employs `Jinja2` along with native HTML/CSS to design a flowing multi-page layout (Float-Grid). Includes geometric cut‑corner cover design, a dual‑image company introduction, and strict print rules to prevent product card breaks (`page-break-inside: avoid`).
+- 🛡️ **Base64 Image Embedding for Reliability**: Solves the technical challenge of cross‑platform local image path resolution errors in the rendering engine. Python scripts dynamically convert images to `Base64` data streams and hard‑code them into the HTML, ensuring 100% perfect PDF rendering.
+- ⚙️ **Flexible Expandable Sections**: The template integrates standard foreign trade B2B brochure elements such as cover, company profile, product matrix, certificates, and exhibition highlights.
 
-## 🛠️ 技术栈
+## 🛠️ Technology Stack
 
 - **Python 3.8+**
-- **Pandas** (数据清洗与结构化)
-- **Jinja2** (HTML 动态模板引擎)
-- **WeasyPrint** (高性能 HTML 到 PDF 渲染引擎)
-- **GTK3** (Windows 环境下图形渲染底层依赖)
+- **Pandas** (data cleaning and structuring)
+- **Jinja2** (dynamic HTML templating engine)
+- **WeasyPrint** (high‑performance HTML to PDF rendering engine)
+- **GTK3** (graphics rendering dependency on Windows)
 
-## 📁 目录结构推荐
+## 📁 Recommended Directory Structure
 
-为了保护隐私与规范运行，请确保您的项目遵循以下结构：
+To protect privacy and ensure consistent operation, please follow the structure below:
 
 ```text
 Auto-Catalog-Generator/
-├── generate_catalog.py       # 核心生成脚本
-├── requirements.txt          # Python 依赖清单
-├── README.md                 # 项目说明文档
+├── generate_catalog.py       # Core generation script
+├── requirements.txt          # Python dependencies list
+├── README.md                 # Project documentation
 ├── data/
-│   └── mock_products.xlsx    # 产品数据表 (测试用虚拟数据)
-└── assets/                   # 静态素材文件夹
-    ├── cover_bg.jpg          # 封面大楼背景
-    ├── logo.png              # 公司 Logo
-    ├── profile_1.jpg         # 简介图片1
-    ├── profile_2.jpg         # 简介图片2
-    ├── qrcode.png            # 封底二维码
-    ├── certificate.png       # 证书图片
-    ├── ex1.png ... ex4.png   # 展会照片
-    └── product_images/       # [子目录] 用于存放所有产品配图
+│   └── mock_products.xlsx    # Product data sheet (test mock data)
+└── assets/                   # Static assets folder
+    ├── cover_bg.jpg          # Cover building background
+    ├── logo.png              # Company logo
+    ├── profile_1.jpg         # Introduction image 1
+    ├── profile_2.jpg         # Introduction image 2
+    ├── qrcode.png            # Back cover QR code
+    ├── certificate.png       # Certificate image
+    ├── ex1.png ... ex4.png   # Exhibition photos
+    └── product_images/       # [Subdirectory] for all product images
